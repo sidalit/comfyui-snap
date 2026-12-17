@@ -21,4 +21,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 This license covers only the snap packaging files in this repository.
-comfyui itself, its dependencies and the base snap keep their own licenses.
+ComfyUI itself, its dependencies and the base snap keep their own licenses.
