@@ -6,16 +6,35 @@ icon: snap/gui/comfyui.png
 summary: Node-based workflows for generative AI images, video and audio
 description: |
   ComfyUI provides a browser interface for building and running generative AI
-  workflows with local models. Models are supplied separately.
+  workflows with local models for images, video and audio.
 
-  NVIDIA GPU support is provided by the torch-cuda component.
+  **Requirements**
 
-  The server runs at http://127.0.0.1:8188. Startup, listening address
-  and port can be configured through snap settings. Models,
-  inputs, outputs and settings are stored in /var/snap/comfyui/common.
-  Install comfy-desktop for the desktop application.
+  An NVIDIA GPU is used when one is detected. Without it, ComfyUI runs on the
+  CPU. Models are downloaded separately.
 
-  The comfyui command remains available for a separate foreground server.
+  **Getting started**
+
+  The server starts after installation on `http://127.0.0.1:8188`. Open it in
+  a browser, or install comfy-desktop for a desktop application. To download
+  models, open Manager > Model Manager.
+
+  **Settings**
+
+     sudo snap set comfyui listen=127.0.0.1 port=8188
+     sudo snap set comfyui accelerator=cpu
+     sudo snap set comfyui daemon=false
+
+  accelerator is auto, cpu or cuda. With daemon=false, the server no longer
+  starts by itself. Models, inputs, outputs and settings are stored in
+  /var/snap/comfyui/common.
+
+  **Access**
+
+  The server cannot read your home directory, so copy your own models into
+  /var/snap/comfyui/common/models. It has no login: open it only to networks
+  you trust. The comfyui command runs a separate server in the foreground,
+  which can read your home directory.
 license: GPL-3.0-or-later
 grade: stable
 confinement: strict
